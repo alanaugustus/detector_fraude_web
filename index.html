@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Detector de Golpes para Idosos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .alert {
+            color: red;
+            font-weight: bold;
+        }
+        .safe {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Detector de Golpes Online</h1>
+        <p>Cole o link de um anúncio abaixo para análise:</p>
+        <input type="text" id="linkInput" placeholder="Ex: https://www.facebook.com/anuncio-suspeito">
+        <button onclick="analisarLink()">Analisar</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function analisarLink() {
+            const link = document.getElementById("linkInput").value;
+            const resultadoDiv = document.getElementById("resultado");
+            
+            // Simulação de análise (regras hipotéticas)
+            if (link.includes("promocao-relampago") || link.includes("oferta-exclusiva")) {
+                resultadoDiv.innerHTML = `<p class="alert">⚠️ ATENÇÃO: Este anúncio é suspeito! Motivo: Linguagem de urgência típica de golpes.</p>`;
+            } else {
+                resultadoDiv.innerHTML = `<p class="safe">✅ Anúncio parece seguro. Sem indícios de golpe.</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
